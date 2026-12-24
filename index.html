@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213d">
+<title>Şantiye</title>
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header id="ust"><button id="evD" type="button" aria-label="Şantiyeler"></button><strong id="basAd">Şantiyeler</strong><button id="basGun" type="button" hidden></button><span class="bosluk"></span><button id="hatD" type="button" hidden><b></b></button><button id="gA" type="button" aria-label="Geri al" hidden></button><button id="iA" type="button" aria-label="Yinele" hidden></button><button class="lazerD" type="button" hidden></button></header>
+<nav id="nav" aria-label="Bölümler"></nav>
+<main>
+<section id="s-liste" class="on"></section>
+<section id="s-bugun"></section>
+<section id="s-plan"><canvas id="cv" aria-label="Kat planı"></canvas>
+<div id="planUst"><select id="katS" aria-label="Kat"></select><select id="gorS" aria-label="Görünüm"></select><button id="altK" type="button" class="cip">Alt kat</button><button id="sigD" type="button" aria-label="Sığdır"></button><button id="modB" type="button" class="mod"></button></div>
+<div id="lejant"></div>
+<div id="araclar" role="toolbar" aria-label="Araçlar"></div><div id="secim" hidden></div></section>
+<section id="s-uc"><canvas id="g3" aria-label="Üç boyutlu model"></canvas><div id="ucUst"></div><p id="ucBos" hidden>Gösterilecek bir şey yok. Planda çiz ve iş işle, bina burada yükselsin.</p><div id="joy" hidden><i></i></div><div id="ucAlt"><div id="ucBil" hidden></div><div id="ucTar" hidden></div></div></section>
+<section id="s-program"></section>
+<section id="s-metraj"></section>
+<section id="s-depo"></section>
+<section id="s-ekip"></section>
+<section id="s-para"></section>
+<section id="s-rapor"></section>
+<section id="s-santiye"></section>
+</main>
+<div id="bildir" role="status" hidden></div><div id="uyari" role="alert" hidden></div><div id="baski" class="rapor"></div>
+<script src="kitaplik/polygon-clipping.umd.min.js"></script>
+<script src="kitaplik/earcut.min.js"></script>
+<script src="js/1-temel.js"></script>
+<script src="js/2-hesap.js"></script>
+<script src="js/3-plan.js"></script>
+<script src="js/4-kart.js"></script>
+<script src="js/5-gunluk.js"></script>
+<script src="js/6-program.js"></script>
+<script src="js/7-uc.js"></script>
+<script src="js/8-aktar.js"></script>
+<script src="js/9-lazer.js"></script>
+<script src="js/12-yedek.js"></script>
+<script src="js/13-para.js"></script>
+<script src="js/14-saha.js"></script>
+<script src="js/15-teslim.js"></script>
+<script src="js/16-esit.js"></script>
+<script src="js/11-ornek.js"></script>
+<script src="js/10-ana.js"></script>
+</body>
+</html>
