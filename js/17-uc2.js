@@ -199,11 +199,13 @@ let isK = 0, isG = [];
 function isGun() {
   if (isK === KV) return isG; isK = KV; const s = new Set(), b = bugun();
   for (const e of tur('el')) for (const a in e.as || {}) for (const k of ['b', 't']) if (e.as[a][k] && e.as[a][k] <= b) s.add(e.as[a][k]);
+  for (const i of tur('imk')) if (i.tarih <= b) s.add(i.tarih);
   return isG = [...s].sort();
 }
 function gunNe(g) {
   const m = new Map();
   for (const e of tur('el')) for (const a in e.as || {}) { const v = e.as[a], y = v.t === g ? 'bitti' : v.b === g ? 'başladı' : null; if (!y || !AS[a]) continue; const k = katE(e.k).ad + ' ' + kucuk(TIP[e.tip].c) + ', ' + kucuk(AS[a][0]) + ' ' + y; m.set(k, (m.get(k) || 0) + 1); }
+  if (kontM()) return knOz(g) || 'Bu güne yazılmış iş yok.';
   const L = [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => k + (n > 1 ? ' (' + n + ')' : ''));
   return L.length ? L.slice(0, 3).join('. ') + (L.length > 3 ? '. Ve ' + (L.length - 3) + ' iş daha' : '') : 'Bu gün işlenmiş iş yok.';
 }

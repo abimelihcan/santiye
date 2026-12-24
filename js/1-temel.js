@@ -35,7 +35,7 @@ const gunU=s=>gunD(s).toLocaleDateString('tr-TR',{day:'numeric',month:'long',yea
 /* ---------- kayıt ---------- */
 let db=null;const K=new Map();let KV=1;
 const A=Object.assign({sid:null,kat:null,gun:bugun(),yer:{}},(()=>{try{return JSON.parse(localStorage.getItem('santiye-ayar'))||{}}catch(e){return{}}})());
-const ayarYaz=()=>{try{localStorage.setItem('santiye-ayar',JSON.stringify({sid:A.sid,kat:A.kat,yer:A.yer,lw:A.lw,mod:A.mod,isci:A.isci,kim:A.kim,renk:A.renk,renkM:A.renkM}))}catch(e){}};
+const ayarYaz=()=>{try{localStorage.setItem('santiye-ayar',JSON.stringify({sid:A.sid,kat:A.kat,yer:A.yer,lw:A.lw,mod:A.mod,isci:A.isci,kim:A.kim,renk:A.renk,renkM:A.renkM,rol:A.rol,son:A.son}))}catch(e){}};
 const sor1=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
 function dbAc(){return new Promise((a,b)=>{const r=indexedDB.open('santiye',2);r.onupgradeneeded=e=>{const d=r.result;if(e.oldVersion<2)d.createObjectStore('esit',{keyPath:'id'}).createIndex('sid','sid');if(e.oldVersion)return;d.createObjectStore('kayit',{keyPath:'id'}).createIndex('sid','sid');const g=d.createObjectStore('gecmis',{autoIncrement:true});g.createIndex('kid','kid');g.createIndex('sid','sid');d.createObjectStore('dosya')};
  r.onsuccess=()=>{db=r.result;db.onversionchange=()=>{db.close();uyari('Program başka sekmede güncellendi. Bu sekmeyi yenile.')};a()};r.onerror=()=>b(r.error);r.onblocked=()=>b(new Error('Program başka bir sekmede eski sürümle açık.'))})}

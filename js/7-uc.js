@@ -77,7 +77,7 @@ function ilerle3(S,i,y){const w=S.cam.yaw,k=S.cam.k;S.cam.k=[k[0]+Math.sin(w)*i+
 
 /* ---------- 3B ekranı ---------- */
 let S3=null,b3={mod:'dis',kat:'',ront:false,hayalet:true,proje:false,evre:null,parla:true,foto:true,sec:null,tek:false,asm:null,yaz:false},b3K='',oyn=0;
-const ilkGun=()=>{let m=null;const f=d=>{if(d&&(!m||d<m))m=d};for(const e of tur('el'))for(const a in e.as||{}){f(e.as[a].b);f(e.as[a].t)}for(const q of tur('gun'))if(q.puan&&Object.keys(q.puan).length)f(q.tarih);return m};
+const ilkGun=()=>{let m=null;const f=d=>{if(d&&(!m||d<m))m=d};for(const e of tur('el'))for(const a in e.as||{}){f(e.as[a].b);f(e.as[a].t)}for(const q of tur('gun'))if(q.puan&&Object.keys(q.puan).length)f(q.tarih);if(m)for(const i of tur('imk'))f(i.tarih);return m};
 function ucCiz(){const b=$('s-uc');if(!S3){try{S3=new Sahne($('g3'))}catch(e){b.replaceChildren(bos(e.message));return}S3.sonra=ucYazi;S3.alt=()=>S3.t?ucBar()/($('g3').clientHeight||1):0;bakisOlay(S3,$('g3'),{dokun:ucDokun,el:ucEl});joyKur();addEventListener('keydown',ucTus);addEventListener('keyup',ucTus)}if(b3.tek&&!al(b3.sec))b3.tek=false;ucUi();ucKur();if(b3.mod==='ciz')secimUi()}
 function ucSec3(id){const t=b3.tek;b3.sec=id;b3.tek=false;b3.asm=null;if(t)ucSigdir();ucBilgi();if(t)oyCiz();ucKur()}
 function ucDokun(x,y){if(b3.mod==='ciz')return ucCizDokun(x,y);if(b3.tek)return;const id=S3.sec(x,y),e=al(id);if(e&&e.t==='foto')return fotoAc(id);ucSec3(id===b3.sec?null:id)}

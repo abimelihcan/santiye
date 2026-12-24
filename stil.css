@@ -50,3 +50,8 @@ dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100vw - 20px))
 #ucBil{max-width:100%;max-height:44vh;overflow:auto}#ucBil>.evr,.evr,.bura{flex-basis:100%;flex-direction:row;margin:0}.bura span{color:var(--ikinci);font-size:14px}#secim.cizer,#ucBil.cizer{border:2px solid var(--yes);background:#f2fbf6}
 .renkL{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.renkL label{display:flex;align-items:center;gap:10px;cursor:pointer}.renkL input{width:48px;height:40px;padding:2px;border:1px solid #b9c6de;border-radius:8px;background:#fff}.gos{display:flex;gap:12px;align-items:flex-start;padding:8px 4px;cursor:pointer}.gos input{width:22px;height:22px;flex:none;margin-top:2px}.gos b,.gos small{display:block}.gos small{color:var(--ikinci)}
 @media(max-width:700px){#ucLej{display:none}.ipu{display:none}#ucTar{padding:6px 8px}.oyD{gap:4px}.oyD .oyn>span:last-child{display:none}.oyD .oyn>span:first-child{margin:0 4px}.oyD>*{padding:3px 8px;font-size:14px;min-height:40px}#ucBil{max-height:36vh}}
+/* giriş seçimi */
+.giris{max-width:620px;margin:4vh auto;display:flex;flex-direction:column;gap:14px}.giris h2{font-size:24px;margin-bottom:4px}.girD{min-height:112px;gap:20px;padding:18px 22px;text-align:left;border-radius:12px}.girD svg{color:var(--mavi)}.girD>span{display:flex;flex-direction:column;gap:3px}.girD b{font-size:21px}.girD span span{color:var(--ikinci)}
+#s-zyr .kart>.alan{align-self:stretch}
+.knA>.alan{align-self:stretch}.knA{display:flex;flex-direction:column;gap:12px}.knA:empty{display:none}
+@media(max-width:700px){#s-zyr .gunad{flex:1 1 200px}.girD{padding:16px;gap:14px}}
