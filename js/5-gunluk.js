@@ -2,7 +2,7 @@
 /* Gün: puantaj, yapılan iş, malzeme, beton dökümü. Ekip ve depo sayfaları. */
 const gunYaz=(g,o,ne)=>yaz({...gunKay(g),...o},gunK(g)+': '+ne);
 /* o gün başlayan ve biten işler, işe ve kata göre toplanmış */
-function gunIs(g1,g2=g1){const M=new Map();for(const e of tur('el'))for(const a in e.as||{}){const v=e.as[a];for(const[d,s]of[[v.t,'t'],[v.b,'b']]){if(!d||d<g1||d>g2||s==='b'&&v.t&&v.t>=g1&&v.t<=g2)continue;const k=[s,a,e.k,e.tip,e.tip==='boru'||e.tip==='nokta'?e.c:''].join('|'),q=M.get(k)||{s,a,k:e.k,tip:e.tip,c:e.c,L:[],m:0,ki:new Set()};q.L.push(e);q.m+=mik(e,a);(v.kisi||[]).forEach(i=>q.ki.add(i));M.set(k,q)}}
+function gunIs(g1,g2=g1){const M=new Map();for(const e of tur('el'))for(const a in e.as||{}){const v=e.as[a];if(v.dev)continue;for(const[d,s]of[[v.t,'t'],[v.b,'b']]){if(!d||d<g1||d>g2||s==='b'&&v.t&&v.t>=g1&&v.t<=g2)continue;const k=[s,a,e.k,e.tip,e.tip==='boru'||e.tip==='nokta'?e.c:''].join('|'),q=M.get(k)||{s,a,k:e.k,tip:e.tip,c:e.c,L:[],m:0,ki:new Set()};q.L.push(e);q.m+=mik(e,a);(v.kisi||[]).forEach(i=>q.ki.add(i));M.set(k,q)}}
  return[...M.values()].sort((a,b)=>katE(a.k).no-katE(b.k).no||Object.keys(AS).indexOf(a.a)-Object.keys(AS).indexOf(b.a))}
 const isAd=q=>katE(q.k).ad+', '+(q.tip==='boru'?HAT[q.c][0]:q.tip==='nokta'?NOK[q.c][0]:q.tip==='oda'?'oda':TIP[q.tip].ad.toLocaleLowerCase('tr'))+': '+kucuk(AS[q.a]?.[0]||q.a)+(q.s==='b'?' başladı':'');
 const isMik=q=>say(q.m,AS[q.a][1]==='adet'?0:2)+' '+AS[q.a][1];

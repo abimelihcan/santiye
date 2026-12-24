@@ -44,7 +44,7 @@ async function santiyeYukle(sid){K.clear();const l=await sor1(db.transaction('ka
 const santiyeler=async()=>(await sor1(db.transaction('kayit').objectStore('kayit').index('sid').getAll('*'))).filter(r=>!r.del).sort((a,b)=>b.upd-a.upd);
 const gerAl=[],ileAl=[];
 /* liste: yeni haliyle kayıtlar. ne: geçmişte görünen açıklama. Eski nesne değiştirilmez, yenisi yazılır. */
-function yaz(liste,ne,{geri=true}={}){liste=[].concat(liste).filter(Boolean);if(!liste.length)return Promise.resolve();const dur=rolDur(liste);if(dur){bildir(dur,5000);setTimeout(tazele);return Promise.resolve(false)}const ts=Date.now(),adim=[],L=[];
+function yaz(liste,ne,{geri=true}={}){liste=[].concat(liste).filter(Boolean);if(!liste.length)return Promise.resolve();if(kontM())liste=dkTak(liste);const dur=rolDur(liste);if(dur){bildir(dur,5000);setTimeout(tazele);return Promise.resolve(false)}const ts=Date.now(),adim=[],L=[];
  for(const r0 of liste){const r={...r0,sid:r0.sid||A.sid,upd:ts},e=K.get(r.id)||null;adim.push({id:r.id,eski:e});L.push(r);if(r.sid===A.sid||r.sid==='*')K.set(r.id,r)}KV++;
  if(geri){gerAl.push({ne,adim});if(gerAl.length>80)gerAl.shift();ileAl.length=0}
  return diskYaz(L,adim,ne,ts)}

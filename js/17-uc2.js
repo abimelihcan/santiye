@@ -134,6 +134,7 @@ function zAra(e) {
 /* seçili elemanın ölçü çizgileri: [uç, uç, yazı, cins]; mm, [x, y, kot] */
 function olcuL(e) {
   const o = [], [z0, z1] = zAra(e), P = izd(e, kg(e.k)), ek = (a, b, za, zb, s, c = 0) => o.push([[a[0], a[1], za], [b[0], b[1], zb], s, c]);
+  if (e.dv && al(e.dv)) return dkOlcuL(e);
   if (e.tip === 'boru') { e.pt.slice(1).forEach((p, i) => { const q = e.pt[i], z = katZ(e.k), L = Math.hypot(uzk(p, q), (p[2] || 0) - (q[2] || 0)); if (L > 50) ek(q, p, z + (q[2] || 0), z + (p[2] || 0), mt(L)); }); return o; }
   if (e.tip === 'oda') { const R = odaP(e); if (R) { R[0].forEach((p, i) => { const q = R[0][(i + 1) % R[0].length]; if (uzk(p, q) > 200) ek(p, q, z0 + 50, z0 + 50, mt(uzk(p, q))); }); ek(R[0][0], R[0][0], z0, z1, mt(z1 - z0)); } return o; }
   if (e.tip === 'nokta') { ek([e.x, e.y], [e.x, e.y], katZ(e.k), z0, cm(e.z)); }
@@ -180,6 +181,7 @@ function ucYazi() {
     for (const [p, q] of L) { if (n > 90) break; if (yazi((q.kod && q.tip !== 'oda' ? q.kod + ' ' : elAd(q) + ' ') + boyut(q), p[0], p[1], { b: 12, r: RNKS.Canlı[q.tip] ? koyuR(RNK(q.tip)) : '#14213d' })) n++; }
   }
   if (Cz && b3.mod === 'ciz') ucOniz(iz, cizgi);
+  if (dkYak()) dkOniz(iz, cizgi);
 }
 const koyuR = h => '#' + rgb(h).map(v => Math.round(v * .55).toString(16).padStart(2, '0')).join('');
 /* seçili halde çizilmeyen elemanın yazısı da çıkmaz */
@@ -190,7 +192,7 @@ function ucGor(e) {
 }
 
 /* alttaki çubukların kapladığı yükseklik; model geri kalan yerin ortasında durur */
-const ucBar = () => Math.min($('ucAlt').offsetHeight + 10, S3.c.clientHeight * .6);
+const ucBar = () => DK && DK.bar != null && dkYak() ? DK.bar : Math.min($('ucAlt').offsetHeight + 10, S3.c.clientHeight * .6);
 
 /* ---------- oynatma ---------- */
 const OY = { hiz: 1, yon: 1, is: false };
@@ -198,7 +200,7 @@ let isK = 0, isG = [];
 /* bir iş işlenmiş günler, sırayla */
 function isGun() {
   if (isK === KV) return isG; isK = KV; const s = new Set(), b = bugun();
-  for (const e of tur('el')) for (const a in e.as || {}) for (const k of ['b', 't']) if (e.as[a][k] && e.as[a][k] <= b) s.add(e.as[a][k]);
+  for (const e of tur('el')) for (const a in e.as || {}) for (const k of ['b', 't']) if (!e.as[a].dev && e.as[a][k] && e.as[a][k] <= b) s.add(e.as[a][k]);
   for (const i of tur('imk')) if (i.tarih <= b) s.add(i.tarih);
   return isG = [...s].sort();
 }
@@ -247,7 +249,7 @@ function ucUi() {
   if (b3.kat && !al(b3.kat)) b3.kat = '';
   if (b3.evre == null) b3.evre = tur('el').some(e => Object.keys(e.as || {}).length) ? 'yap' : 'tam';
   const u = $('ucUst'), cz = b3.mod === 'ciz', gz = b3.mod === 'gez';
-  const kat = E('select', { 'aria-label': 'Kat', onchange: e => { b3.kat = e.target.value; if (cz) { A.kat = b3.kat; ayarYaz(); sec = []; Cz = null; ucSigdir(); secimUi(); ucUi(); ucKur(); } else if (gz) gezKat(b3.kat || katlar()[0].id); else { b3.tek = false; ucUi(); ucKur(); } } }, gz || cz ? null : new Option('Bütün katlar', '', false, !b3.kat), katlar().map(k => new Option(k.ad, k.id, false, k.id === b3.kat)));
+  const kat = E('select', { 'aria-label': 'Kat', onchange: e => { b3.kat = e.target.value; if (cz) { A.kat = b3.kat; ayarYaz(); sec = []; Cz = null; DK = null; ucSigdir(); secimUi(); ucUi(); ucKur(); } else if (gz) gezKat(b3.kat || katlar()[0].id); else { b3.tek = false; ucUi(); ucKur(); } } }, gz || cz ? null : new Option('Bütün katlar', '', false, !b3.kat), katlar().map(k => new Option(k.ad, k.id, false, k.id === b3.kat)));
   u.replaceChildren(...[
     cz ? dug('Çizimi bitir', () => ucMod('dis'), 'ana') : dug('Çiz', () => ucMod('ciz'), '', 'arti'),
     !cz && E('button.cip', { type: 'button', 'aria-pressed': String(gz), onclick: () => ucMod(gz ? 'dis' : 'gez') }, gz ? 'Dışarı çık' : 'İçinde gez'), kat,
@@ -256,7 +258,7 @@ function ucUi() {
     !gz && dug('Bakış', bakAc), !cz && dug('Görünüm', gosterAc), cz && dug('Renkler', renkAc)].filter(Boolean));
   const L = asamaM() ? [] : ['kolon', 'perde', 'kiris', 'doseme', 'temel', 'merdiven', 'duvar'].filter(t => tur('el').some(e => e.tip === t));
   $('ucLej').replaceChildren(...L.map(t => E('span', E('i', { style: 'background:' + RNK(t) }), RNKAD[t])));
-  $('ucCiz').hidden = !cz; if (cz) ucPalet();
+  $('ucCiz').hidden = !cz || dkYak(); if (cz) ucPalet();
   if (!cz) ucBilgi();
   oyCiz(); $('joy').hidden = !gz;
 }
@@ -264,18 +266,18 @@ function ucUi() {
 function ucBilgi() {
   const k = $('ucBil'), e = al(b3.sec); k.hidden = !e || e.t !== 'el'; k.textContent = ''; if (k.hidden) return;
   const s = sonA(e, A.gun), n = siradaki(e);
-  k.append(E('div', E('b', elAd(e)), E('span', [katE(e.k).ad, boyut(e), s ? AS[s][0] + ' ' + gunK(e.as[s].t) : 'işlenmiş iş yok'].filter(Boolean).join(', '))),
-    E('button.cip', { type: 'button', 'aria-pressed': String(!!b3.tek), onclick: () => ucTek(!b3.tek) }, 'Yakından incele'), dug('Kart', () => kartAc(e.id), 'ana'), n && dug(AS[n][0] + ' bitti', () => isle([e], n)) || '', dug('Planda göster', () => planda(e)),
+  k.append(E('div', E('b', elAd(e)), E('span', [katE(e.k).ad, boyut(e), s ? asN(s, e) + ' ' + asT(e.as[s]) : 'işlenmiş iş yok'].filter(Boolean).join(', '))),
+    E('button.cip', { type: 'button', 'aria-pressed': String(!!b3.tek), onclick: () => ucTek(!b3.tek) }, 'Yakından incele'), dug('Kart', () => kartAc(e.id), 'ana'), n && dug(asN(n, e) + ' bitti', () => isle([e], n)) || '', dkAyni(e, n) || '', dug('Planda göster', () => planda(e)),
     E('button.yuv', { type: 'button', 'aria-label': 'Kapat', onclick: () => ucSec3(null) }, ik('kapat')));
   if (b3.tek) {
-    const L = asL(e), F = fark(e) || [], T = ['kolon', 'perde', 'kiris', 'doseme', 'temel', 'merdiven'].includes(e.tip), adi = a => T ? { kalip: 'Boş kalıp', demir: 'Kalıp ve demir', beton: 'Beton dökülmüş', sokum: 'Kalıbı sökülmüş' }[a] || AS[a][0] : AS[a][0];
+    const L = asL(e), F = fark(e) || [], T = ['kolon', 'perde', 'kiris', 'doseme', 'temel', 'merdiven'].includes(e.tip), adi = a => T ? { kalip: 'Boş kalıp', demir: 'Kalıp ve demir', beton: 'Beton dökülmüş', sokum: 'Kalıbı sökülmüş' }[a] || AS[a][0] : asN(a, e);
     k.append(E('div.cipler.evr', [[null, 'Şimdiki hali'], ...L.map(a => [a, adi(a)])].map(([a, ad]) => E('button.cip', { type: 'button', 'aria-pressed': String((b3.asm || null) === a), onclick: () => { b3.asm = a; ucBilgi(); ucKur(); } }, ad))));
     k.append(E('span.kucuk', F.length ? 'Projeden fark: ' + F.map(farkY).join(', ') + '.' : e.p ? 'Projedeki ölçüsünde ve yerinde.' : 'Projede ölçüsü yok.'), dug('Ölçü gir', () => olcAc(e), '', 'lazer'), dug('Yerini ölç', () => yerOlc(e)));
   }
 }
 function ucTek(v) {
   const e = al(b3.sec); if (!e) return; oynDur(); b3.tek = v; b3.asm = null;
-  if (v) { const [z0, z1] = zAra(e), P = izd(e, kg(e.k)) || e.tip === 'oda' && odaP(e) || [e.pt || [[e.x, e.y]]], b = kutuR(P[0]); if (b3.mod === 'gez') b3.mod = 'dis'; S3.t = [(b[0] + b[2]) / 2000, (z0 + z1) / 2000, (b[1] + b[3]) / 2000]; S3.cam.uz = Math.max(2.5, Math.hypot(b[2] - b[0], b[3] - b[1], z1 - z0) / 1000 * 1.7 / Math.max(.45, 1 - ucBar() / (S3.c.clientHeight || 1))); S3.cam.pit = Math.min(S3.cam.pit, -.45); if (!asL(e).some(a => basladi(e, a, A.gun))) b3.asm = asL(e).includes('kalip') ? 'kalip' : asL(e)[0] || null; }
+  if (v) { const [z0, z1] = zAra(e), P = izd(e, kg(e.k)) || e.tip === 'oda' && odaP(e) || [e.pt || [[e.x, e.y]]], b = kutuR(P[0]); if (b3.mod === 'gez') b3.mod = 'dis'; S3.t = [(b[0] + b[2]) / 2000, (z0 + z1) / 2000, (b[1] + b[3]) / 2000]; S3.cam.uz = Math.max(2.5, Math.hypot(b[2] - b[0], b[3] - b[1], z1 - z0) / 1000 * 1.7 / Math.max(.45, 1 - ucBar() / (S3.c.clientHeight || 1))); S3.cam.pit = Math.min(S3.cam.pit, -.45); const kw = e.dv && al(e.dv); if (kw) { dkBak(kw, e.yz, dkKe(kw, e.yz, dkSZ(e, kw)[0][0])); S3.cam.yaw += .3; S3.cam.pit = -.12; S3.cam.uz *= 1.1; } if (!asL(e).some(a => basladi(e, a, A.gun))) b3.asm = asL(e).includes('kalip') ? 'kalip' : asL(e)[0] || null; }
   else ucSigdir();
   ucUi(); ucKur();
 }
@@ -285,7 +287,7 @@ function ucTek(v) {
 const UCA = ['kolon', 'perde', 'kiris', 'doseme', 'temel', 'merdiven', 'duvar', 'kapi', 'pencere', 'oda', 'boru', 'nokta', 'cati'];
 const ucKatZ = () => { const q = katE(A.kat), t = arac === 'tasi' ? (al(hedefT) || {}).tip : arac; return katZ(A.kat) + (['kiris', 'doseme', 'bosluk'].includes(t) ? q.h : 0); };
 function ucPalet() {
-  $('ucCiz').replaceChildren(E('button', { type: 'button', 'aria-pressed': String(arac === 'sec'), onclick: () => aracSec('sec', true) }, ik('sec'), E('span', 'Seç, çevir')), ...UCA.map(t => E('button', { type: 'button', 'aria-pressed': String(arac === t), onclick: () => { aracSec(t); if (t === 'boru' || t === 'nokta') cinsSec(t); } }, ik(t), E('span', TIP[t].c))));
+  $('ucCiz').replaceChildren(E('button', { type: 'button', 'aria-pressed': String(arac === 'sec'), onclick: () => aracSec('sec', true) }, ik('sec'), E('span', 'Seç, çevir')), ...ucaL().map(t => E('button', { type: 'button', 'aria-pressed': String(arac === t), onclick: () => { aracSec(t); if (t === 'boru' || t === 'nokta') cinsSec(t); } }, ik(t), E('span', t === 'kanal' ? 'Duvarda kanal' : TIP[t].c))));
 }
 function ucNokta(x, y) {
   const o = S3.goz(), d = S3.isin(x, y), yaz1 = L => { V.s = S3.fv * S3.c.clientHeight / 2 / (L * 1000); V.k = null; };
@@ -293,15 +295,15 @@ function ucNokta(x, y) {
   const L = (ucKatZ() / 1000 - o[1]) / d[1]; if (!(L > 0) || L > 400) return null; yaz1(L);
   return [(o[0] + d[0] * L) * 1000, (o[2] + d[2] * L) * 1000];
 }
-const ucSurer = () => b3.mod === 'ciz' && (TIP[arac] && (TIP[arac].sek === 'cizgi' || TIP[arac].sek === 'alan' && !(Cz && Cz.pts)) || arac === 'bosluk' && !(Cz && Cz.pts));
+const ucSurer = () => b3.mod === 'ciz' && (arac === 'kanal' && !!DK || TIP[arac] && (TIP[arac].sek === 'cizgi' || TIP[arac].sek === 'alan' && !(Cz && Cz.pts)) || arac === 'bosluk' && !(Cz && Cz.pts));
 let ucBas = null;
 const ucEl = {
   al: () => ucSurer(),
-  bas: (x, y) => { const p = ucNokta(x, y); ucBas = p && { p, q: [x, y] }; },
-  sur: (x, y) => { const p = ucBas && ucNokta(x, y); if (p) { cizSur(ucBas, p); S3.ciz(); } },
-  bit: () => { ucBas = null; cizBit(); },
-  birak: () => { ucBas = null; if (Cz && Cz.g) Cz = null; S3.ciz(); },
-  uzer: (x, y) => { if (b3.mod !== 'ciz' || !Cz || !Cz.pts || !Cz.pts.length) return; const p = ucNokta(x, y); if (p) { Cz.im = yakala(p, Cz.pts[Cz.pts.length - 1]); S3.ciz(); } }
+  bas: (x, y) => { if (dkYak()) return dkSur.bas(x, y); const p = ucNokta(x, y); ucBas = p && { p, q: [x, y] }; },
+  sur: (x, y) => { if (dkYak()) return dkSur.sur(x, y); const p = ucBas && ucNokta(x, y); if (p) { cizSur(ucBas, p); S3.ciz(); } },
+  bit: () => { if (dkYak()) return dkSur.bit(); ucBas = null; cizBit(); },
+  birak: () => { if (dkYak()) return dkSur.birak(); ucBas = null; if (Cz && Cz.g) Cz = null; S3.ciz(); },
+  uzer: (x, y) => { if (dkYak()) return dkSur.uzer(x, y); if (b3.mod !== 'ciz' || !Cz || !Cz.pts || !Cz.pts.length) return; const p = ucNokta(x, y); if (p) { Cz.im = yakala(p, Cz.pts[Cz.pts.length - 1]); S3.ciz(); } }
 };
 function ucOniz(iz, cizgi) {
   const z = ucKatZ(), r = '#e8590c';
@@ -315,6 +317,7 @@ function ucOniz(iz, cizgi) {
 let ucKV = '';
 function ucTaz() { if (!S3 || b3.mod !== 'ciz') return S3 && S3.ciz(); const k = KV + '|' + sec.join() + '|' + arac + '|' + A.kat; if (k !== ucKV) { ucKV = k; ucPalet(); ucKur(); } else S3.ciz(); }
 function ucCizDokun(x, y) {
+  if (arac === 'kanal') return dkDokun(x, y);
   if (arac === 'sec') { const id = S3.sec(x, y), e = al(id); sec = e && e.t === 'el' && e.k === A.kat ? [id] : []; if (e && e.t === 'el' && e.k !== A.kat) bildir('Bu eleman ' + katE(e.k).ad + ' katında. Üstten o katı seç.'); secimUi(); return ucTaz(); }
   const p = ucNokta(x, y); if (!p) return bildir('Katın üstüne dokun.'); dokun(p, x, y); ucTaz();
 }

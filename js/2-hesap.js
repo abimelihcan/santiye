@@ -107,12 +107,12 @@ function mik(e0,as,proje=false){const e=proje?(e0.p?{...e0,...e0.p}:null):e0;if(
   const D=Math.max(0,C*h-ac.reduce((t,o)=>t+o.w*Math.min(o.h,h),0))/m2,sr=kalem(e).serd;if(as==='serd')return D;if(as==='siva')return kalem(e).asma?D:D+A;return sr?A:D+A}
  if(e.tip==='cephe'){const o=odaB(e.k);let A=o.dis.reduce((t,r)=>t+cevre(r),0)*q.h;for(const t of['kapi','pencere'])for(const x of kt(e.k,t)){const f=acik(x);if(f&&o.dis.some(r=>r.some((p,i)=>dogU(f.m,p,r[(i+1)%r.length]).d<f.w/2+30)))A-=x.w*x.h}return Math.max(0,A)/m2}
  return 0}
-const bitti=(e,as,g)=>{const a=e.as&&e.as[as];return!!(a&&a.t&&(!g||a.t<=g))},basladi=(e,as,g)=>{const a=e.as&&e.as[as];return!!(a&&(a.b||a.t)&&(!g||(a.b||a.t)<=g))};
+const bitti=(e,as,g)=>{const a=e.as&&e.as[as];return!!(a&&a.t&&(!g||a.dev||a.t<=g))},basladi=(e,as,g)=>{const a=e.as&&e.as[as];return!!(a&&(a.b||a.t)&&(!g||a.dev||(a.b||a.t)<=g))};
 /* tarihteki son biten aşama */
 const sonA=(e,g)=>{let s=null;for(const a of asL(e))if(bitti(e,a,g))s=a;return s};
 const siradaki=(e,g)=>{const L=asL(e),i=L.lastIndexOf(sonA(e,g));return L[i+1]||null};
-const elAd=e=>(e.tip==='oda'?e.ad||'Adsız oda':e.tip==='nokta'?NOK[e.c][0]:e.tip==='boru'?HAT[e.c][0]:TIP[e.tip].c)+(e.kod&&e.tip!=='oda'?' '+e.kod:'');
-const boyut=e=>{const c=v=>kis(v/10,1);switch(e.tip){case'kolon':return e.yv?'Ø'+c(e.w):c(e.w)+'×'+c(e.h);case'kiris':return c(e.w)+'×'+c(e.h);case'perde':case'duvar':return c(e.w)+' cm, '+mt(uzk(e.a,e.b));case'merdiven':return c(e.w)+' cm, '+(e.n||17)+' basamak';case'doseme':case'temel':return'd='+c(e.d)+' cm, '+say(alanP([e.r,...(e.bos||[])])/1e6)+' m²';case'kapi':return c(e.w)+'×'+c(e.h);case'pencere':return c(e.w)+'×'+c(e.h)+', parapet '+c(e.pa||0);case'boru':return'Ø'+kis(e.cap)+', '+mt(yolB(e));case'nokta':return'h='+c(e.z)+' cm';case'kazi':return mt(e.ust-e.alt)+' derin';case'oda':{const P=odaP(e);return P?say(alanP(P)/1e6)+' m²':'kapalı değil'}}return''};
+const elAd=e=>(e.tip==='oda'?e.ad||'Adsız oda':e.tip==='nokta'?NOK[e.c][0]:e.tip==='boru'?HAT[e.c][0]+(e.dv?' kanalı':''):TIP[e.tip].c)+(e.kod&&e.tip!=='oda'?' '+e.kod:'');
+const boyut=e=>{const c=v=>kis(v/10,1);switch(e.tip){case'kolon':return e.yv?'Ø'+c(e.w):c(e.w)+'×'+c(e.h);case'kiris':return c(e.w)+'×'+c(e.h);case'perde':case'duvar':return c(e.w)+' cm, '+mt(uzk(e.a,e.b));case'merdiven':return c(e.w)+' cm, '+(e.n||17)+' basamak';case'doseme':case'temel':return'd='+c(e.d)+' cm, '+say(alanP([e.r,...(e.bos||[])])/1e6)+' m²';case'kapi':return c(e.w)+'×'+c(e.h);case'pencere':return c(e.w)+'×'+c(e.h)+', parapet '+c(e.pa||0);case'boru':return'Ø'+kis(e.cap)+', '+mt(yolB(e))+(e.dv?', kanal '+kis(e.kw/10,1)+'×'+kis(e.kd/10,1)+' cm':'');case'nokta':return'h='+c(e.z)+' cm';case'kazi':return mt(e.ust-e.alt)+' derin';case'oda':{const P=odaP(e);return P?say(alanP(P)/1e6)+' m²':'kapalı değil'}}return''};
 /* yeni eleman numarası: kat harfi ve sıra, S101 gibi */
 function yeniKod(tip,k,n=0){const q=katE(k),f=TIP[tip].on+(q.no<0?'B'+(q.no<-1?-q.no:''):q.no===0?'Z':q.no>=90?'C':q.no),L=tur('el').filter(e=>e.tip===tip&&e.k===k&&e.kod&&e.kod.startsWith(f)).map(e=>+e.kod.slice(f.length)||0);return f+String(Math.max(0,...L)+1+n).padStart(2,'0')}
 
