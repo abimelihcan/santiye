@@ -16,10 +16,10 @@
 <section id="s-liste" class="on"></section>
 <section id="s-bugun"></section>
 <section id="s-plan"><canvas id="cv" aria-label="Kat planı"></canvas>
-<div id="planUst"><select id="katS" aria-label="Kat"></select><select id="gorS" aria-label="Görünüm"></select><button id="altK" type="button" class="cip">Alt kat</button><button id="sigD" type="button" aria-label="Sığdır"></button><button id="modB" type="button" class="mod"></button></div>
+<div id="planUst"><select id="katS" aria-label="Kat"></select><button id="sigD" type="button" aria-label="Sığdır"></button><button id="modB" type="button" class="mod" hidden></button><div id="gorC" class="serit" role="group" aria-label="Neye bakıyorsun?"></div></div>
 <div id="lejant"></div>
 <div id="araclar" role="toolbar" aria-label="Araçlar"></div><div id="secim" hidden></div></section>
-<section id="s-uc"><canvas id="g3" aria-label="Üç boyutlu model"></canvas><div id="ucUst"></div><p id="ucBos" hidden>Gösterilecek bir şey yok. Planda çiz ve iş işle, bina burada yükselsin.</p><div id="joy" hidden><i></i></div><div id="ucAlt"><div id="ucBil" hidden></div><div id="ucTar" hidden></div></div></section>
+<section id="s-uc"><canvas id="g3" aria-label="Üç boyutlu model"></canvas><canvas id="g3y" aria-hidden="true"></canvas><div id="ucUst"></div><div id="ucLej"></div><p id="ucBos" hidden>Gösterilecek bir şey yok. Planda çiz ve iş işle, bina burada yükselsin.</p><div id="joy" hidden><i></i></div><div id="ucAlt"><div id="ucBil" hidden></div><div id="ucCiz" class="serit" role="toolbar" aria-label="Çizim araçları" hidden></div><div id="ucTar" hidden></div></div></section>
 <section id="s-program"></section>
 <section id="s-metraj"></section>
 <section id="s-depo"></section>
@@ -45,7 +45,9 @@
 <script src="js/14-saha.js"></script>
 <script src="js/15-teslim.js"></script>
 <script src="js/16-esit.js"></script>
+<script src="js/17-uc2.js"></script>
 <script src="js/11-ornek.js"></script>
+<script src="js/18-ornekler.js"></script>
 <script src="js/10-ana.js"></script>
 </body>
 </html>
