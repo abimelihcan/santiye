@@ -53,7 +53,7 @@ const ksAs = ks => { const q = KNT[ks]; return !q || !q.tip ? [] : q.tip === 'od
 /* aşamanın kontrolördeki adı; şefte her zaman tablodaki ad */
 const KNA = { kanal: 'Kanal açma', doseme: 'Boru, kablo kanalı döşeme', kapama: 'Kanalı kapatma' };
 const asK = (ks, a, dv) => ks && ks.startsWith('h_') && (dv || ELEK(ks.slice(2))) ? KNA[a] || (a === 'altyapi' ? 'Kasa, buat' : AS[a][0]) : AS[a][0];
-const asN = (a, e) => kontM() ? asK(ksE(e), a, e.dv) : AS[a][0];
+const asN = (a, e) => kontM() ? e.bt && a === 'doseme' ? 'Boruyu betona döşeme' : asK(ksE(e), a, e.dv) : AS[a][0];
 const asT = v => v.dev ? '(görevden önce)' : gunK(v.t);
 
 /* ---------- göreve başlarken iş ne durumdaydı? ---------- */
@@ -62,7 +62,7 @@ const KNPE = [['beton', ['kazi', 'temel', 'kolon', 'perde', 'kiris', 'doseme', '
 const knHal = p => { const i = KNPE.findIndex(q => q[0] === p); return i < 0 ? [] : KNPE.slice(0, i + 1).flatMap(q => q[1]); };
 const knBasL = () => { const s = al(A.sid); return s && s.kul === 'k' && s.bas ? s.bas : null; };
 /* elemanın görevden önce bitmiş işleri; şefte her zaman boş */
-function devL(e) { const b = kontM() && knBasL(), o = {}; if (!b || e.yeni) return o; const k = ksE(e); for (const a of e.tip === 'oda' ? ODA : asL(e)) if (b.l.includes(k + '|' + a) && !(e.dyok || []).includes(a)) o[a] = { t: b.g, dev: 1 }; return o; }
+function devL(e) { const b = kontM() && knBasL(), o = {}; if (!b || e.yeni) return o; const k = ksE(e); for (const a of e.tip === 'oda' ? ODA : asL(e)) if ((b.l.includes(k + '|' + a) || e.bt && a === 'doseme' && b.l.includes('doseme|beton')) && !(e.dyok || []).includes(a)) o[a] = { t: b.g, dev: 1 }; return o; }
 let knYeni = false;
 const knEk = tip => knYeni && !knCiz && kontM() && tip !== 'cephe' && Object.keys(devL({ tip, c: yer(tip).c })).length ? { yeni: 1 } : {};
 /* çizerken: eleman görevden önce mi vardı? */
@@ -91,7 +91,7 @@ function knBasAc() {
 }
 const knBasKart = () => { const b = knBasL(); return kart('Göreve başlarken', b ? [E('p', E('b', knHalAd(b.l))), E('p.kucuk', gunK(b.g) + ' günü bitmiş olanlar: ' + knBasY(b.l) + '.')] : E('p', 'İş ortasından mı başladın? O gün bitmiş olanları bir kez seç, öncesini kaydetmen gerekmez.'), dug(b ? 'Değiştir' : 'Durumu seç', knBasAc)); };
 /* 3B çizim araçları: kontrolörde duvardaki kanal öne gelir */
-const ucaL = () => { if (!kontM()) return UCA; const d = (al(A.sid) || {}).kap === 'd', L = UCA.filter(t => knKs(t, d)), i = ['kanal', 'nokta', 'boru']; return knBasL() && knBasL().l.includes('duvar|orgu') || d ? [...i, 'duvar', 'kapi', 'pencere', 'oda', ...L.filter(t => ![...i, 'duvar', 'kapi', 'pencere', 'oda'].includes(t))] : [...L, 'kanal']; };
+const ucaL = () => { if (!kontM()) return UCA; const d = (al(A.sid) || {}).kap === 'd', L = UCA.filter(t => knKs(t, d)), i = ['kanal', 'tavan', 'nokta', 'boru']; return knBasL() && knBasL().l.includes('duvar|orgu') || d ? [...i, 'duvar', 'kapi', 'pencere', 'oda', ...L.filter(t => ![...i, 'duvar', 'kapi', 'pencere', 'oda'].includes(t))] : [...L, 'kanal', 'tavan']; };
 /* aynı işi bekleyen öbür kanallar */
 const dkAyni = (e, n) => { if (!e.dv || !n) return null; const L = tur('el').filter(q => q.dv && q.k === e.k && q.c === e.c && siradaki(q) === n); return L.length > 1 ? dug('Aynı durumdaki ' + L.length + ' kanal', () => isle(L, n)) : null; };
 /* bu türe ve aşamaya uyan çizim elemanları */

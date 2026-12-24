@@ -267,7 +267,7 @@ function ucBilgi() {
   const k = $('ucBil'), e = al(b3.sec); k.hidden = !e || e.t !== 'el'; k.textContent = ''; if (k.hidden) return;
   const s = sonA(e, A.gun), n = siradaki(e);
   k.append(E('div', E('b', elAd(e)), E('span', [katE(e.k).ad, boyut(e), s ? asN(s, e) + ' ' + asT(e.as[s]) : 'işlenmiş iş yok'].filter(Boolean).join(', '))),
-    E('button.cip', { type: 'button', 'aria-pressed': String(!!b3.tek), onclick: () => ucTek(!b3.tek) }, 'Yakından incele'), dug('Kart', () => kartAc(e.id), 'ana'), n && dug(asN(n, e) + ' bitti', () => isle([e], n)) || '', dkAyni(e, n) || '', dug('Planda göster', () => planda(e)),
+    E('button.cip', { type: 'button', 'aria-pressed': String(!!b3.tek), onclick: () => ucTek(!b3.tek) }, 'Yakından incele'), dug('Kart', () => kartAc(e.id), 'ana'), n && dug(asN(n, e) + ' bitti', () => isle([e], n)) || '', dkAyni(e, n) || '', kontM() && e.tip === 'nokta' && KASA[e.c] ? dug(boAd(e.bo), () => boAc(e.c, e), '', 'ayar') : '', dug('Planda göster', () => planda(e)),
     E('button.yuv', { type: 'button', 'aria-label': 'Kapat', onclick: () => ucSec3(null) }, ik('kapat')));
   if (b3.tek) {
     const L = asL(e), F = fark(e) || [], T = ['kolon', 'perde', 'kiris', 'doseme', 'temel', 'merdiven'].includes(e.tip), adi = a => T ? { kalip: 'Boş kalıp', demir: 'Kalıp ve demir', beton: 'Beton dökülmüş', sokum: 'Kalıbı sökülmüş' }[a] || AS[a][0] : asN(a, e);
@@ -287,7 +287,7 @@ function ucTek(v) {
 const UCA = ['kolon', 'perde', 'kiris', 'doseme', 'temel', 'merdiven', 'duvar', 'kapi', 'pencere', 'oda', 'boru', 'nokta', 'cati'];
 const ucKatZ = () => { const q = katE(A.kat), t = arac === 'tasi' ? (al(hedefT) || {}).tip : arac; return katZ(A.kat) + (['kiris', 'doseme', 'bosluk'].includes(t) ? q.h : 0); };
 function ucPalet() {
-  $('ucCiz').replaceChildren(E('button', { type: 'button', 'aria-pressed': String(arac === 'sec'), onclick: () => aracSec('sec', true) }, ik('sec'), E('span', 'Seç, çevir')), ...ucaL().map(t => E('button', { type: 'button', 'aria-pressed': String(arac === t), onclick: () => { aracSec(t); if (t === 'boru' || t === 'nokta') cinsSec(t); } }, ik(t), E('span', t === 'kanal' ? 'Duvarda kanal' : TIP[t].c))));
+  $('ucCiz').replaceChildren(E('button', { type: 'button', 'aria-pressed': String(arac === 'sec'), onclick: () => aracSec('sec', true) }, ik('sec'), E('span', 'Seç, çevir')), ...ucaL().map(t => E('button', { type: 'button', 'aria-pressed': String(arac === t), onclick: () => { if (t === 'tavan') { aracSec('kanal', true); return tvBas(); } aracSec(t); if (t === 'boru' || t === 'nokta') cinsSec(t); } }, ik(t), E('span', t === 'kanal' ? 'Duvarda kanal' : t === 'tavan' ? 'Tavanda boru' : TIP[t].c))));
 }
 function ucNokta(x, y) {
   const o = S3.goz(), d = S3.isin(x, y), yaz1 = L => { V.s = S3.fv * S3.c.clientHeight / 2 / (L * 1000); V.k = null; };

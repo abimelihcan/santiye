@@ -50,7 +50,7 @@ function yaz(liste,ne,{geri=true}={}){liste=[].concat(liste).filter(Boolean);if(
  return diskYaz(L,adim,ne,ts)}
 function diskYaz(L,adim,ne,ts){return new Promise((a,b)=>{const x=db.transaction(['kayit','gecmis'],'readwrite'),k=x.objectStore('kayit'),g=x.objectStore('gecmis');L.forEach((r,i)=>{k.put(r);g.add({kid:r.id,sid:r.sid,ts,ne:ne||'',eski:adim[i].eski})});
  x.oncomplete=()=>{kanal&&kanal.postMessage({sid:A.sid,l:L.map(r=>r.id)});a()};x.onabort=x.onerror=()=>{uyari('Kaydedilemedi: '+(x.error?x.error.message:'bilinmeyen hata')+'. Yedek al ve yer aç.');b(x.error)}}).catch(e=>{console.error(e)})}
-function geriGit(yon){const al=yon<0?gerAl:ileAl,ver=yon<0?ileAl:gerAl,s=al.pop();if(!s)return false;const dur=rolDur(s.adim.map(q=>q.eski||{...K.get(q.id),del:1}));if(dur){bildir(dur);return false}const simdi=s.adim.map(q=>({id:q.id,eski:K.get(q.id)||null})),L=s.adim.map(q=>q.eski?{...q.eski,upd:Date.now()}:{...K.get(q.id),del:1,upd:Date.now()});ver.push({ne:s.ne,adim:simdi});for(const r of L)K.set(r.id,r);KV++;
+function geriGit(yon){if(yon<0&&DK&&DK.p.length&&dkGeri())return true;const al=yon<0?gerAl:ileAl,ver=yon<0?ileAl:gerAl,s=al.pop();if(!s)return false;const dur=rolDur(s.adim.map(q=>q.eski||{...K.get(q.id),del:1}));if(dur){bildir(dur);return false}const simdi=s.adim.map(q=>({id:q.id,eski:K.get(q.id)||null})),L=s.adim.map(q=>q.eski?{...q.eski,upd:Date.now()}:{...K.get(q.id),del:1,upd:Date.now()});ver.push({ne:s.ne,adim:simdi});for(const r of L)K.set(r.id,r);KV++;
  diskYaz(L,simdi,(yon<0?'Geri alındı: ':'Yinelendi: ')+(s.ne||''),Date.now());bildir((yon<0?'Geri alındı: ':'Yinelendi: ')+(s.ne||'değişiklik'));return true}
 const sil=(liste,ne)=>yaz([].concat(liste).map(r=>({...r,del:1})),ne||'Silindi');
 let tK=0,tM=new Map();
