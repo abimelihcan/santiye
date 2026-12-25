@@ -166,6 +166,7 @@ function ucYazi() {
   const c = $('g3y'), w = S3.c.clientWidth, h = S3.c.clientHeight, o = Math.min(2, devicePixelRatio || 1);
   if (c.width !== Math.round(w * o) || c.height !== Math.round(h * o)) { c.width = Math.round(w * o); c.height = Math.round(h * o); }
   const g = cx = c.getContext('2d'); g.setTransform(o, 0, 0, o, 0, 0); g.clearRect(0, 0, w, h); yaziL = [];
+  if (kontM() && b3.mod !== 'ciz') return olYaz(g, w, h);
   const iz = izdus(), cizgi = (a, b, r, k, uc) => {
     const p = iz(a), q = iz(b); if (!p || !q) return null;
     g.strokeStyle = r; g.lineWidth = k; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke();
@@ -255,6 +256,7 @@ function ucUi() {
     !cz && E('button.cip', { type: 'button', 'aria-pressed': String(gz), onclick: () => ucMod(gz ? 'dis' : 'gez') }, gz ? 'Dışarı çık' : 'İçinde gez'), kat,
     !cz && E('select', { 'aria-label': 'Hangi hali', onchange: e => { oynDur(); b3.evre = e.target.value; b3.asm = null; ucUi(); ucKur(); } }, Object.entries(EVR).map(([k, v]) => new Option(v[0], k, false, k === b3.evre))),
     E('button.cip', { type: 'button', 'aria-pressed': String(!!b3.yaz), onclick: () => { b3.yaz = !b3.yaz; ucUi(); S3.ciz(); } }, 'Ölçüler'),
+    kontM() && !gz && !cz && E('button.cip', { type: 'button', 'aria-pressed': String(!!b3.ust), onclick: () => { b3.ust = !b3.ust; ucUi(); ucKur(); } }, 'Üstü aç'),
     !gz && dug('Bakış', bakAc), !cz && dug('Görünüm', gosterAc), cz && dug('Renkler', renkAc)].filter(Boolean));
   const L = asamaM() ? [] : ['kolon', 'perde', 'kiris', 'doseme', 'temel', 'merdiven', 'duvar'].filter(t => tur('el').some(e => e.tip === t));
   $('ucLej').replaceChildren(...L.map(t => E('span', E('i', { style: 'background:' + RNK(t) }), RNKAD[t])));
@@ -267,8 +269,9 @@ function ucBilgi() {
   const k = $('ucBil'), e = al(b3.sec); k.hidden = !e || e.t !== 'el'; k.textContent = ''; if (k.hidden) return;
   const s = sonA(e, A.gun), n = siradaki(e);
   k.append(E('div', E('b', elAd(e)), E('span', [katE(e.k).ad, boyut(e), s ? asN(s, e) + ' ' + asT(e.as[s]) : 'işlenmiş iş yok'].filter(Boolean).join(', '))),
-    E('button.cip', { type: 'button', 'aria-pressed': String(!!b3.tek), onclick: () => ucTek(!b3.tek) }, 'Yakından incele'), dug('Kart', () => kartAc(e.id), 'ana'), n && dug(asN(n, e) + ' bitti', () => isle([e], n)) || '', dkAyni(e, n) || '', kontM() && e.tip === 'nokta' && KASA[e.c] ? dug(boAd(e.bo), () => boAc(e.c, e), '', 'ayar') : '', dug('Planda göster', () => planda(e)),
+    E('button.cip', { type: 'button', 'aria-pressed': String(!!b3.tek), onclick: () => ucTek(!b3.tek) }, 'Yakından incele'), dug('Kart', () => kartAc(e.id), 'ana'), n && !HALT.has(e.tip) && dug(asN(n, e) + ' bitti', () => isle([e], n)) || '', HALT.has(e.tip) && !b3.tek ? dug('Kat durumu', () => halPen(e.k), '', 'isle') : '', dkAyni(e, n) || '', kontM() && e.tip === 'nokta' && KASA[e.c] ? dug(boAd(e.bo), () => boAc(e.c, e), '', 'ayar') : '', dug('Planda göster', () => planda(e)),
     E('button.yuv', { type: 'button', 'aria-label': 'Kapat', onclick: () => ucSec3(null) }, ik('kapat')));
+  if (!b3.tek && HALT.has(e.tip)) k.append(E('div.halK', halSer([e])));
   if (b3.tek) {
     const L = asL(e), F = fark(e) || [], T = ['kolon', 'perde', 'kiris', 'doseme', 'temel', 'merdiven'].includes(e.tip), adi = a => T ? { kalip: 'Boş kalıp', demir: 'Kalıp ve demir', beton: 'Beton dökülmüş', sokum: 'Kalıbı sökülmüş' }[a] || AS[a][0] : asN(a, e);
     k.append(E('div.cipler.evr', [[null, 'Şimdiki hali'], ...L.map(a => [a, adi(a)])].map(([a, ad]) => E('button.cip', { type: 'button', 'aria-pressed': String((b3.asm || null) === a), onclick: () => { b3.asm = a; ucBilgi(); ucKur(); } }, ad))));
